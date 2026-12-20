@@ -12,9 +12,9 @@ function getSelectedAuthor() {
         window.location.search
     );
 
-    const author = params.get("author");
-
-    return author === "lurima" ? "lurima" : "shykii";
+    return params.get("author") === "lurima"
+        ? "lurima"
+        : "shykii";
 
 }
 
@@ -26,7 +26,7 @@ function setAuthorText(id, value) {
     const element = document.getElementById(id);
 
     if (element) {
-        element.textContent = value || "";
+        element.textContent = value ?? "";
     }
 
 }
@@ -38,23 +38,24 @@ async function loadAuthor() {
 
     const authorId = getSelectedAuthor();
 
+    let authors;
+
     try {
 
-        const response = await fetch("data/authors.json");
+        const response = await fetch(
+            "data/authors.json",
+            { cache: "no-cache" }
+        );
 
         if (!response.ok) {
-            throw new Error("Unable to load authors.json");
+            throw new Error(`HTTP Error: ${response.status}`);
         }
 
-        const authors = await response.json();
+        authors = await response.json();
 
-        const author = authors[authorId];
-
-        if (!author) {
-            throw new Error("Author does not exist.");
+        if (!authors[authorId]) {
+            throw new Error("Author not found.");
         }
-
-        displayAuthor(author, authorId, authors);
 
     } catch (error) {
 
@@ -64,15 +65,19 @@ async function loadAuthor() {
 
         setAuthorText(
             "author-bio",
-            "Unable to load author information. Please refresh the page."
+            "Unable to load author information."
         );
 
+        return;
+
     }
+
+    displayAuthor(authors[authorId], authorId, authors);
 
 }
 
 
-// 04. Display Author
+// 04. Display Author Information
 
 function displayAuthor(author, authorId, authors) {
 
@@ -80,10 +85,9 @@ function displayAuthor(author, authorId, authors) {
 
     document.body.dataset.author = authorId;
 
-    setTheme(author.theme);
-
-
-    // Author Information
+    if (typeof setTheme === "function") {
+        setTheme(author.theme || authorId);
+    }
 
     setAuthorText("author-name", author.name);
 
@@ -109,17 +113,37 @@ function displayAuthor(author, authorId, authors) {
     );
 
 
-    // Additional Information
+    // Load each section independently
 
-    displayAvatar(author);
+    const sections = [
 
-    displayGenres(author.genres || []);
+        ["Avatar", () => displayAvatar(author)],
 
-    displaySpecialties(author.specialties || []);
+        ["Genres", () => displayGenres(author.genres)],
 
-    updateAuthorTabs(authorId);
+        ["Specialties", () => displaySpecialties(author.specialties)],
 
-    displayOtherAuthor(authorId, authors);
+        ["Author Tabs", () => updateAuthorTabs(authorId)],
+
+        ["Other Author", () => displayOtherAuthor(authorId, authors)],
+
+        ["Social Links", () => displaySocials(author.socials)]
+
+    ];
+
+    sections.forEach(([name, render]) => {
+
+        try {
+
+            render();
+
+        } catch (error) {
+
+            console.warn(`${name} section error:`, error);
+
+        }
+
+    });
 
 }
 
@@ -130,11 +154,16 @@ function displayAvatar(author) {
 
     const avatar = document.getElementById("author-avatar");
 
+    if (!avatar) {
+        return;
+    }
+
     avatar.replaceChildren();
 
     const initial = document.createElement("span");
 
-    initial.textContent = author.initial;
+    initial.textContent =
+        author.initial || author.name.charAt(0);
 
     avatar.appendChild(initial);
 
@@ -155,7 +184,8 @@ function displayAvatar(author) {
     image.onerror = () => {
 
         console.warn(
-            `Profile picture not found: ${author.avatar}`
+            "Profile picture not found:",
+            author.avatar
         );
 
     };
@@ -169,9 +199,17 @@ function displayAvatar(author) {
 
 function displayGenres(genres) {
 
-    const genreList = document.getElementById("author-genres");
+    const container = document.getElementById("author-genres");
 
-    genreList.replaceChildren();
+    if (!container) {
+        return;
+    }
+
+    container.replaceChildren();
+
+    if (!Array.isArray(genres)) {
+        return;
+    }
 
     genres.forEach(genre => {
 
@@ -181,7 +219,7 @@ function displayGenres(genres) {
 
         tag.textContent = genre;
 
-        genreList.appendChild(tag);
+        container.appendChild(tag);
 
     });
 
@@ -191,13 +229,24 @@ function displayGenres(genres) {
 // 07. Writing Specialties
 
 function displaySpecialties(specialties) {
-    displaySocials(author.socials || {});
 
     const grid = document.getElementById("author-specialties");
 
+    if (!grid) {
+        return;
+    }
+
     grid.replaceChildren();
 
+    if (!Array.isArray(specialties)) {
+        return;
+    }
+
     specialties.forEach((specialty, index) => {
+
+        if (!specialty || typeof specialty !== "object") {
+            return;
+        }
 
         const card = document.createElement("article");
 
@@ -213,19 +262,15 @@ function displaySpecialties(specialties) {
 
         const title = document.createElement("h3");
 
-        title.textContent = specialty.title;
+        title.textContent = specialty.title || "";
 
 
         const description = document.createElement("p");
 
-        description.textContent = specialty.description;
+        description.textContent = specialty.description || "";
 
 
-        card.appendChild(number);
-
-        card.appendChild(title);
-
-        card.appendChild(description);
+        card.append(number, title, description);
 
         grid.appendChild(card);
 
@@ -272,6 +317,10 @@ function displayOtherAuthor(authorId, authors) {
 
     const link = document.getElementById("other-author-link");
 
+    if (!link || !otherAuthor) {
+        return;
+    }
+
     link.href = `authors.html?author=${otherId}`;
 
     link.dataset.author = otherId;
@@ -288,11 +337,13 @@ function displayOtherAuthor(authorId, authors) {
 
 }
 
-// Author Social Links
+
+// 10. Social Links
 
 function displaySocials(socials) {
 
     const container = document.getElementById("author-socials");
+
     const section = document.getElementById("connections-section");
 
     if (!container || !section) {
@@ -301,19 +352,23 @@ function displaySocials(socials) {
 
     container.replaceChildren();
 
+    section.hidden = true;
+
     const platforms = ["Discord", "GitHub"];
 
     platforms.forEach(platform => {
 
         const url = socials?.[platform];
 
-        if (!url) {
+        if (typeof url !== "string" || !url.trim()) {
             return;
         }
 
+        let parsedURL;
+
         try {
 
-            const parsedURL = new URL(url);
+            parsedURL = new URL(url);
 
             if (parsedURL.protocol !== "https:") {
                 return;
@@ -325,25 +380,35 @@ function displaySocials(socials) {
 
         }
 
+
         const link = document.createElement("a");
 
         link.className = "social-card";
-        link.href = url;
+
+        link.href = parsedURL.href;
+
         link.target = "_blank";
+
         link.rel = "noopener noreferrer";
+
 
         const name = document.createElement("span");
 
         name.className = "social-name";
+
         name.textContent = platform;
+
 
         const arrow = document.createElement("span");
 
         arrow.className = "social-arrow";
+
         arrow.textContent = "↗";
 
-        link.appendChild(name);
-        link.appendChild(arrow);
+        arrow.setAttribute("aria-hidden", "true");
+
+
+        link.append(name, arrow);
 
         container.appendChild(link);
 
@@ -354,7 +419,6 @@ function displaySocials(socials) {
 }
 
 
-
-// 10. Initialise Page
+// 11. Initialise Page
 
 document.addEventListener("DOMContentLoaded", loadAuthor);
