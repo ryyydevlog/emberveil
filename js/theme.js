@@ -18,7 +18,8 @@ const themeStorageKey = "emberveil-theme";
 
 function getButtonTheme(button) {
 
-    return button.dataset.themeOption
+    return button.dataset.setTheme
+        || button.dataset.themeOption
         || button.dataset.theme;
 
 }

@@ -137,6 +137,10 @@ body,
 }
 
 .theme-button {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0;
+    flex-shrink: 0;
     width: 17px;
     height: 17px;
 
@@ -167,7 +171,8 @@ body,
     transform: scale(1.15);
 }
 
-.theme-button.active {
+.theme-button.active,
+.theme-button[aria-pressed="true"] {
     outline: 1px solid var(--text);
     outline-offset: 3px;
 }

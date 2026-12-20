@@ -847,48 +847,6 @@ blockquote {
 ======================================== */
 
 
-/* 01. Theme Switcher */
-
-.chronicle-page .theme-button {
-    appearance: none;
-
-    width: 17px;
-    height: 17px;
-
-    min-width: 17px;
-    min-height: 17px;
-
-    padding: 0;
-
-    border: 2px solid transparent;
-    border-radius: 50%;
-
-    cursor: pointer;
-}
-
-.chronicle-page .theme-button[data-theme="default"] {
-    background: linear-gradient(
-        135deg,
-        #b91c46,
-        #e87932
-    );
-}
-
-.chronicle-page .theme-button[data-theme="shykii"] {
-    background: #d33255;
-}
-
-.chronicle-page .theme-button[data-theme="lurima"] {
-    background: #e87932;
-}
-
-.chronicle-page .theme-button.active,
-.chronicle-page .theme-button[aria-pressed="true"] {
-    outline: 1px solid var(--text);
-    outline-offset: 3px;
-}
-
-
 /* 02. Hero Section */
 
 .chronicle-page .chronicle-hero {
@@ -1093,53 +1051,4 @@ blockquote {
         font-size: 32px;
     }
 
-}
-/* =====================================
-   GLOBAL THEME BUTTON FIX
-======================================== */
-
-.theme-switcher .theme-button {
-    appearance: none;
-    -webkit-appearance: none;
-
-    padding: 0;
-
-    border: 2px solid transparent;
-    border-radius: 50%;
-
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-
-/* Default Theme */
-
-.theme-switcher .theme-button[data-theme="default"],
-.theme-switcher .theme-button[data-theme-option="default"] {
-    background: linear-gradient(135deg, #b91c46, #e87932);
-}
-
-
-/* Crimson Theme */
-
-.theme-switcher .theme-button[data-theme="shykii"],
-.theme-switcher .theme-button[data-theme-option="shykii"] {
-    background: #d33255;
-}
-
-
-/* Amber Theme */
-
-.theme-switcher .theme-button[data-theme="lurima"],
-.theme-switcher .theme-button[data-theme-option="lurima"] {
-    background: #e87932;
-}
-
-
-/* Active Theme Indicator */
-
-.theme-switcher .theme-button.active,
-.theme-switcher .theme-button[aria-pressed="true"] {
-    outline: 1px solid var(--text);
-    outline-offset: 3px;
 }
