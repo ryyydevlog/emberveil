@@ -1,0 +1,361 @@
+
+/* =====================================
+   EMBERVEIL — CHRONICLE
+======================================== */
+
+
+/* 01. Hero */
+
+.chronicle-hero {
+    padding-block: 110px 65px;
+    text-align: center;
+}
+
+.chronicle-hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(60px, 11vw, 140px);
+    font-weight: 500;
+    line-height: 1.1;
+
+    margin: 25px 0;
+}
+
+.chronicle-hero h1 span {
+    color: var(--accent);
+}
+
+.chronicle-tagline {
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 3vw, 30px);
+    font-style: italic;
+}
+
+.chronicle-description {
+    max-width: 550px;
+
+    margin: 25px auto 0;
+
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.chronicle-divider {
+    width: 60px;
+    height: 1px;
+
+    margin: 40px auto 0;
+
+    background: var(--gradient);
+}
+
+
+/* 02. Development Status */
+
+.chronicle-status {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    max-width: 1050px;
+    margin-bottom: 90px;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+    padding: 25px 15px;
+
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.status-item > span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    color: var(--muted);
+}
+
+.status-item strong {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.development-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    box-shadow: 0 0 10px var(--accent);
+}
+
+
+/* 03. Release History */
+
+.chronicle-history {
+    max-width: 1050px;
+    padding-bottom: 80px;
+}
+
+.chronicle-timeline {
+    margin-top: 50px;
+    margin-left: 6px;
+
+    border-left: 1px solid var(--border);
+}
+
+.release-entry {
+    position: relative;
+
+    padding-left: 35px;
+    padding-bottom: 60px;
+}
+
+.release-entry:last-child {
+    padding-bottom: 0;
+}
+
+.release-entry::before {
+    content: "";
+
+    position: absolute;
+    top: 5px;
+    left: -6px;
+
+    width: 11px;
+    height: 11px;
+
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+
+    background: var(--background);
+}
+
+.release-entry.latest::before {
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+}
+
+
+/* 04. Release Header */
+
+.release-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.release-version {
+    color: var(--accent);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.release-badge {
+    padding: 4px 9px;
+
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    color: var(--muted);
+}
+
+.release-title {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 500;
+
+    margin: 15px 0 5px;
+}
+
+.release-date {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.release-description {
+    margin: 20px 0;
+
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+
+/* 05. Release Changes */
+
+.release-changes {
+    padding: 25px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    background: var(--surface);
+}
+
+.change-group + .change-group {
+    margin-top: 20px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+.change-heading {
+    margin-bottom: 15px;
+
+    color: var(--accent);
+
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.change-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.change-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+
+    margin-bottom: 10px;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.change-list li:last-child {
+    margin-bottom: 0;
+}
+
+.change-list li::before {
+    content: "+";
+    color: var(--accent);
+}
+
+
+/* 06. Closing Section */
+
+.chronicle-ending {
+    max-width: 800px;
+
+    padding-block: 70px 100px;
+
+    text-align: center;
+
+    border-top: 1px solid var(--border);
+}
+
+.chronicle-ending h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 500;
+
+    margin: 20px 0;
+}
+
+.chronicle-ending > p:not(.eyebrow) {
+    max-width: 550px;
+
+    margin: 0 auto 30px;
+
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+
+/* 07. Tablet */
+
+@media (max-width: 1024px) {
+
+    .chronicle-hero {
+        padding-block: 80px 50px;
+    }
+
+    .chronicle-status {
+        margin-bottom: 60px;
+    }
+
+}
+
+
+/* 08. Mobile */
+
+@media (max-width: 600px) {
+
+    .chronicle-hero {
+        padding-block: 60px 40px;
+    }
+
+    .chronicle-hero h1 {
+        font-size: clamp(48px, 14vw, 75px);
+    }
+
+    .chronicle-description {
+        font-size: 14px;
+    }
+
+    .chronicle-status {
+        grid-template-columns: 1fr;
+        gap: 8px;
+
+        margin-bottom: 50px;
+    }
+
+    .status-item {
+        flex-direction: row;
+        justify-content: space-between;
+
+        padding: 15px;
+    }
+
+    .status-item strong {
+        font-size: 23px;
+    }
+
+    .status-item > span {
+        font-size: 9px;
+    }
+
+    .release-entry {
+        padding-left: 20px;
+        padding-bottom: 40px;
+    }
+
+    .release-changes {
+        padding: 18px;
+    }
+
+    .change-list li {
+        font-size: 13px;
+    }
+
+    .chronicle-ending {
+        padding-block: 50px;
+    }
+
+}

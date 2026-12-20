@@ -1,7 +1,9 @@
-
-// ==============================
+// =====================================
 // EMBERVEIL — THEME CONTROLLER
-// ==============================
+// =====================================
+
+
+// 01. Available Themes
 
 const availableThemes = [
     "default",
@@ -9,8 +11,44 @@ const availableThemes = [
     "lurima"
 ];
 
+const themeStorageKey = "emberveil-theme";
 
-// Apply Theme
+
+// 02. Get Button Theme
+
+function getButtonTheme(button) {
+
+    return button.dataset.themeOption
+        || button.dataset.theme;
+
+}
+
+
+// 03. Update Active Buttons
+
+function updateThemeButtons() {
+
+    const currentTheme =
+        document.documentElement.dataset.theme;
+
+    const buttons =
+        document.querySelectorAll(".theme-button");
+
+    buttons.forEach(button => {
+
+        const active =
+            getButtonTheme(button) === currentTheme;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute("aria-pressed", active);
+
+    });
+
+}
+
+
+// 04. Apply Theme
 
 function setTheme(theme, save = false) {
 
@@ -23,71 +61,63 @@ function setTheme(theme, save = false) {
     if (save) {
 
         try {
-            localStorage.setItem("emberveil-theme", theme);
+
+            localStorage.setItem(themeStorageKey, theme);
+
         } catch (error) {
-            console.warn("Unable to save theme preference.");
+
+            console.warn("Unable to save theme:", error);
+
         }
 
     }
 
-    updateThemeButtons(theme);
+    updateThemeButtons();
 
 }
 
 
-// Update Theme Buttons
-
-function updateThemeButtons(theme) {
-
-    document.querySelectorAll("[data-set-theme]")
-        .forEach(button => {
-
-            const active = button.dataset.setTheme === theme;
-
-            button.classList.toggle("active", active);
-
-            button.setAttribute(
-                "aria-pressed",
-                String(active)
-            );
-
-        });
-
-}
-
-
-// Detect Theme From URL
+// 05. Detect Initial Theme
 
 function detectTheme() {
 
-    const params = new URLSearchParams(window.location.search);
+    const params =
+        new URLSearchParams(window.location.search);
 
     const author = params.get("author");
 
-    if (author === "shykii" || author === "lurima") {
-        return author;
-    }
+    const page =
+        window.location.pathname.split("/").pop();
 
-    const currentPage = window.location.pathname
-        .split("/")
-        .pop();
 
-    if (currentPage === "authors.html") {
+    // Author-specific themes
+
+    if (page === "authors.html") {
+
+        if (author === "lurima") {
+            return "lurima";
+        }
+
         return "shykii";
+
     }
+
+
+    // Saved visitor preference
 
     try {
 
-        const savedTheme = localStorage.getItem(
-            "emberveil-theme"
-        );
+        const savedTheme =
+            localStorage.getItem(themeStorageKey);
 
         if (availableThemes.includes(savedTheme)) {
             return savedTheme;
         }
 
     } catch (error) {
-        console.warn("Theme preference unavailable.");
+
+        console.warn("Unable to read theme:", error);
+
     }
 
     return "default";
@@ -95,28 +125,46 @@ function detectTheme() {
 }
 
 
-// Apply Theme Immediately
+// 06. Apply Theme Before Page Renders
 
 setTheme(detectTheme());
 
 
-// Theme Button Events
+// 07. Initialise Theme Controls
 
-document.addEventListener("DOMContentLoaded", () => {
+function initialiseTheme() {
 
-    updateThemeButtons(
-        document.documentElement.dataset.theme
-    );
+    const buttons =
+        document.querySelectorAll(".theme-button");
 
-    document.querySelectorAll("[data-set-theme]")
-        .forEach(button => {
+    buttons.forEach(button => {
 
-            button.addEventListener("click", () => {
+        button.addEventListener("click", () => {
 
-                setTheme(button.dataset.setTheme, true);
+            const theme = getButtonTheme(button);
 
-            });
+            setTheme(theme, true);
 
         });
 
-});
+    });
+
+    updateThemeButtons();
+
+}
+
+
+// 08. Start Controller
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initialiseTheme
+    );
+
+} else {
+
+    initialiseTheme();
+
+}
