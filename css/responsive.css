@@ -829,3 +829,317 @@ blockquote {
     }
 
 }
+@media (max-width: 600px) {
+
+    .navbar .nav-links {
+        gap: clamp(15px, 5vw, 25px);
+    }
+
+    .navbar .nav-links a {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+}
+
+/* =====================================
+   CHRONICLE — LAYOUT FIXES
+======================================== */
+
+
+/* 01. Theme Switcher */
+
+.chronicle-page .theme-button {
+    appearance: none;
+
+    width: 17px;
+    height: 17px;
+
+    min-width: 17px;
+    min-height: 17px;
+
+    padding: 0;
+
+    border: 2px solid transparent;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+.chronicle-page .theme-button[data-theme="default"] {
+    background: linear-gradient(
+        135deg,
+        #b91c46,
+        #e87932
+    );
+}
+
+.chronicle-page .theme-button[data-theme="shykii"] {
+    background: #d33255;
+}
+
+.chronicle-page .theme-button[data-theme="lurima"] {
+    background: #e87932;
+}
+
+.chronicle-page .theme-button.active,
+.chronicle-page .theme-button[aria-pressed="true"] {
+    outline: 1px solid var(--text);
+    outline-offset: 3px;
+}
+
+
+/* 02. Hero Section */
+
+.chronicle-page .chronicle-hero {
+    min-height: auto;
+
+    padding-block: 75px 50px;
+
+    text-align: center;
+}
+
+.chronicle-page .chronicle-hero h1 {
+    font-size: clamp(55px, 8vw, 110px);
+
+    line-height: 1.05;
+
+    margin: 18px 0 22px;
+}
+
+.chronicle-page .chronicle-tagline {
+    font-size: clamp(20px, 2.5vw, 28px);
+
+    margin: 0;
+}
+
+.chronicle-page .chronicle-description {
+    max-width: 520px;
+
+    margin: 20px auto 0;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.chronicle-page .chronicle-divider {
+    margin-top: 30px;
+}
+
+
+/* 03. Development Status */
+
+.chronicle-page .chronicle-status {
+    width: 100%;
+    max-width: 1050px;
+
+    margin: 0 auto 70px;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.chronicle-page .status-item {
+    min-width: 0;
+
+    padding: 24px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    background: var(--surface);
+}
+
+.chronicle-page .status-item strong {
+    font-family: var(--font-body);
+
+    font-size: 20px;
+    font-weight: 500;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.chronicle-page .status-item > span {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+}
+
+
+/* 04. Release History */
+
+.chronicle-page .chronicle-history {
+    max-width: 1050px;
+
+    margin-inline: auto;
+}
+
+.chronicle-page .chronicle-timeline {
+    margin-top: 35px;
+}
+
+.chronicle-page .release-entry {
+    min-width: 0;
+
+    padding-left: 30px;
+    padding-bottom: 45px;
+}
+
+.chronicle-page .release-entry:last-child {
+    padding-bottom: 0;
+}
+
+.chronicle-page .release-version {
+    font-family: var(--font-body);
+
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.chronicle-page .release-changes {
+    min-width: 0;
+
+    overflow-wrap: break-word;
+}
+
+
+/* 05. Tablet */
+
+@media (max-width: 1024px) {
+
+    .chronicle-page .chronicle-hero {
+        padding-block: 55px 40px;
+    }
+
+    .chronicle-page .chronicle-status {
+        margin-bottom: 50px;
+
+        gap: 10px;
+    }
+
+    .chronicle-page .status-item {
+        padding: 20px 12px;
+    }
+
+    .chronicle-page .status-item strong {
+        font-size: 18px;
+    }
+
+    .chronicle-page .theme-button {
+        width: 13px;
+        height: 13px;
+
+        min-width: 13px;
+        min-height: 13px;
+    }
+
+}
+
+
+/* 06. Mobile */
+
+@media (max-width: 600px) {
+
+    .chronicle-page .chronicle-hero {
+        padding-block: 45px 35px;
+    }
+
+    .chronicle-page .chronicle-hero h1 {
+        font-size: clamp(44px, 13vw, 70px);
+    }
+
+    .chronicle-page .chronicle-tagline {
+        font-size: 21px;
+    }
+
+    .chronicle-page .chronicle-description {
+        font-size: 13px;
+    }
+
+    .chronicle-page .chronicle-status {
+        grid-template-columns: 1fr;
+
+        gap: 8px;
+
+        margin-bottom: 40px;
+    }
+
+    .chronicle-page .status-item {
+        flex-direction: row;
+        justify-content: space-between;
+
+        padding: 15px;
+    }
+
+    .chronicle-page .status-item strong {
+        font-size: 16px;
+    }
+
+    .chronicle-page .status-item > span {
+        font-size: 9px;
+    }
+
+    .chronicle-page .release-entry {
+        padding-left: 20px;
+        padding-bottom: 35px;
+    }
+
+    .chronicle-page .release-changes {
+        padding: 18px;
+    }
+
+    .chronicle-page .release-title {
+        font-size: 32px;
+    }
+
+}
+/* =====================================
+   GLOBAL THEME BUTTON FIX
+======================================== */
+
+.theme-switcher .theme-button {
+    appearance: none;
+    -webkit-appearance: none;
+
+    padding: 0;
+
+    border: 2px solid transparent;
+    border-radius: 50%;
+
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+
+/* Default Theme */
+
+.theme-switcher .theme-button[data-theme="default"],
+.theme-switcher .theme-button[data-theme-option="default"] {
+    background: linear-gradient(135deg, #b91c46, #e87932);
+}
+
+
+/* Crimson Theme */
+
+.theme-switcher .theme-button[data-theme="shykii"],
+.theme-switcher .theme-button[data-theme-option="shykii"] {
+    background: #d33255;
+}
+
+
+/* Amber Theme */
+
+.theme-switcher .theme-button[data-theme="lurima"],
+.theme-switcher .theme-button[data-theme-option="lurima"] {
+    background: #e87932;
+}
+
+
+/* Active Theme Indicator */
+
+.theme-switcher .theme-button.active,
+.theme-switcher .theme-button[aria-pressed="true"] {
+    outline: 1px solid var(--text);
+    outline-offset: 3px;
+}
