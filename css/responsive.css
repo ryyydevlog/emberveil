@@ -1,0 +1,831 @@
+
+/* =====================================
+   EMBERVEIL — RESPONSIVE OPTIMISATION
+======================================== */
+
+
+/* 01. Global Layout */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+}
+
+.container {
+    width: 100%;
+    max-width: 1440px;
+
+    margin-inline: auto;
+
+    padding-inline: clamp(20px, 5vw, 80px);
+}
+
+img {
+    max-width: 100%;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+p,
+h1,
+h2,
+h3,
+blockquote {
+    overflow-wrap: break-word;
+}
+
+
+/* 02. Responsive Branding */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+
+    gap: clamp(7px, 1vw, 12px);
+
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    width: clamp(28px, 3vw, 40px);
+    height: clamp(28px, 3vw, 40px);
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+.logo .logo-text {
+    font-family: "Cinzel", serif;
+
+    font-size: clamp(19px, 2.2vw, 29px);
+    font-weight: 600;
+
+    letter-spacing: 1px;
+    line-height: 1;
+
+    color: var(--text);
+}
+
+.logo .logo-text span {
+    color: var(--accent);
+}
+
+
+/* 03. Navigation */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: clamp(12px, 2vw, 30px);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: clamp(18px, 3vw, 35px);
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 44px;
+}
+
+.theme-switcher {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+}
+
+.theme-button {
+    position: relative;
+
+    width: 17px;
+    height: 17px;
+
+    min-width: 17px;
+    min-height: 17px;
+}
+
+
+/* 04. Homepage Hero */
+
+.home-hero {
+    min-height: 75vh;
+    min-height: 75svh;
+
+    padding-block: clamp(60px, 10vw, 140px);
+}
+
+.home-hero h1 {
+    font-size: clamp(52px, 11vw, 150px);
+    line-height: 1.05;
+}
+
+.home-hero-content {
+    width: 100%;
+}
+
+.home-hero-content p {
+    max-width: 650px;
+    margin-inline: auto;
+}
+
+
+/* 05. Homepage Author Cards */
+
+.home-author-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: clamp(18px, 2vw, 32px);
+}
+
+.home-author-card {
+    min-width: 0;
+
+    padding: clamp(25px, 4vw, 55px);
+
+    overflow: hidden;
+}
+
+.home-author-card h2,
+.home-author-card h3 {
+    font-size: clamp(40px, 5vw, 76px);
+    line-height: 1.1;
+}
+
+.home-author-card p {
+    line-height: 1.9;
+}
+
+.author-card-art {
+    width: 65%;
+}
+
+.author-card-art img {
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* 06. Author Profile */
+
+.author-profile {
+    padding-block: clamp(45px, 7vw, 90px);
+}
+
+.avatar-frame {
+    width: clamp(130px, 16vw, 180px);
+    height: clamp(130px, 16vw, 180px);
+}
+
+.author-profile h1 {
+    font-size: clamp(48px, 10vw, 125px);
+    line-height: 1.1;
+}
+
+#author-quote {
+    font-size: clamp(21px, 3vw, 32px);
+
+    max-width: 650px;
+    margin-inline: auto;
+}
+
+.author-section {
+    max-width: 1100px;
+
+    padding-block: clamp(45px, 7vw, 80px);
+}
+
+.biography-text {
+    font-size: clamp(14px, 1.4vw, 16px);
+    line-height: 2;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1.15;
+}
+
+
+/* 07. Writing Specialties */
+
+.specialty-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.specialty-card {
+    min-width: 0;
+
+    padding: clamp(22px, 3vw, 30px);
+}
+
+
+/* 08. Social Links */
+
+.social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.social-card {
+    min-width: 0;
+    min-height: 65px;
+}
+
+.social-name {
+    font-size: clamp(22px, 3vw, 28px);
+}
+
+
+/* 09. Footer */
+
+.author-footer-top,
+.author-footer-bottom,
+.footer-content {
+    flex-wrap: wrap;
+
+    gap: 20px;
+}
+
+.author-footer-links {
+    flex-wrap: wrap;
+}
+
+
+/* =====================================
+   TABLET — 601px to 1024px
+======================================== */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    .container {
+        padding-inline: 35px;
+    }
+
+    .logo .logo-text {
+        font-size: 23px;
+    }
+
+    .logo-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 22px;
+    }
+
+    .home-author-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 20px;
+    }
+
+    .home-author-card {
+        padding: 30px;
+    }
+
+    .author-card-art {
+        width: 75%;
+        opacity: 0.2;
+    }
+
+    .avatar-frame {
+        width: 155px;
+        height: 155px;
+    }
+
+    .specialty-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .specialty-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .specialty-card {
+        min-height: 180px;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE — Up to 600px
+======================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding-inline: 20px;
+    }
+
+
+    /* Mobile Navigation */
+
+    .navbar {
+        display: flex;
+        flex-wrap: wrap;
+
+        justify-content: space-between;
+
+        gap: 10px;
+
+        padding-block: 12px;
+    }
+
+    .navbar .logo {
+        order: 1;
+    }
+
+    .logo .logo-text {
+        font-size: 20px;
+        letter-spacing: 0.5px;
+    }
+
+    .logo-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .navbar .theme-switcher {
+        order: 2;
+
+        gap: 10px;
+        padding: 5px;
+    }
+
+    .theme-button {
+        width: 15px;
+        height: 15px;
+
+        min-width: 15px;
+        min-height: 15px;
+    }
+
+    .navbar .nav-links {
+        order: 3;
+
+        display: flex;
+        justify-content: center;
+
+        width: 100%;
+
+        gap: 35px;
+
+        margin: 0;
+        padding: 4px 0 0;
+
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links a {
+        font-size: 12px;
+        min-height: 44px;
+    }
+
+
+    /* Mobile Homepage */
+
+    .home-hero {
+        min-height: 65svh;
+
+        padding-block: 65px;
+    }
+
+    .home-hero h1 {
+        font-size: clamp(48px, 13vw, 78px);
+    }
+
+    .home-hero-content p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .home-author-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .home-author-card {
+        min-height: 330px;
+
+        padding: 30px 24px;
+    }
+
+    .home-author-card h2,
+    .home-author-card h3 {
+        font-size: 48px;
+    }
+
+    .author-card-art {
+        width: 80%;
+        opacity: 0.22;
+    }
+
+
+    /* Mobile Author Profile */
+
+    .author-selector {
+        padding-top: 30px;
+    }
+
+    .author-tabs {
+        max-width: 100%;
+    }
+
+    .author-tab {
+        padding: 12px 25px;
+    }
+
+    .avatar-frame {
+        width: 130px;
+        height: 130px;
+
+        margin-bottom: 25px;
+    }
+
+    .author-profile h1 {
+        font-size: clamp(45px, 15vw, 75px);
+    }
+
+    .profile-role {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .biography-text {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .genre-list {
+        gap: 8px;
+    }
+
+    .genre-tag {
+        padding: 7px 12px;
+        font-size: 10px;
+    }
+
+
+    /* Mobile Content */
+
+    .specialty-grid,
+    .social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .specialty-card {
+        min-height: auto;
+        padding: 25px;
+    }
+
+    .author-philosophy {
+        padding-block: 55px;
+    }
+
+    #author-philosophy {
+        font-size: 25px;
+    }
+
+    .works-preview {
+        padding: 35px 20px;
+    }
+
+    .other-author-card {
+        padding: 25px;
+    }
+
+    #other-author-name {
+        font-size: 38px;
+    }
+
+    .social-card {
+        padding: 20px;
+    }
+
+
+    /* Mobile Footer */
+
+    .author-footer-top,
+    .author-footer-bottom,
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+
+        text-align: center;
+    }
+
+    .author-footer-links {
+        justify-content: center;
+    }
+
+}
+
+
+/* =====================================
+   SMALL MOBILE — Up to 360px
+======================================== */
+
+@media (max-width: 360px) {
+
+    .container {
+        padding-inline: 15px;
+    }
+
+    .logo .logo-text {
+        font-size: 17px;
+    }
+
+    .logo-icon {
+        width: 26px;
+        height: 26px;
+    }
+
+    .navbar .theme-switcher {
+        gap: 8px;
+    }
+
+    .home-hero h1 {
+        font-size: 45px;
+    }
+
+    .home-author-card {
+        padding: 25px 20px;
+    }
+
+    .author-tab {
+        padding-inline: 20px;
+    }
+
+}
+
+
+/* =====================================
+   LARGE DESKTOP — 1600px and above
+======================================== */
+
+@media (min-width: 1600px) {
+
+    .container {
+        max-width: 1600px;
+    }
+
+    .author-section,
+    .other-author {
+        max-width: 1100px;
+    }
+
+    .home-author-card {
+        min-height: 420px;
+    }
+
+}
+
+
+/* =====================================
+   TOUCHSCREEN OPTIMISATION
+======================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .home-author-card:hover,
+    .specialty-card:hover,
+    .social-card:hover {
+        transform: none;
+    }
+
+    .author-card-art,
+    .home-author-card:hover .author-card-art {
+        opacity: 0.25;
+    }
+
+    .home-author-card:hover .author-card-art img {
+        transform: none;
+    }
+
+    .theme-switcher {
+        gap: 16px;
+    }
+
+    .theme-button::before {
+        content: "";
+
+        position: absolute;
+        inset: -7px;
+    }
+
+}
+
+
+/* =====================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .ember-particles {
+        display: none;
+    }
+
+}
+
+/* =====================================
+   COMPACT MOBILE & TABLET NAVIGATION
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .header .navbar {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        align-items: center;
+
+        gap: 4px 12px;
+
+        padding-block: 8px;
+    }
+
+
+    /* Brand Logo */
+
+    .navbar .logo {
+        grid-column: 1;
+        grid-row: 1;
+
+        justify-self: start;
+
+        gap: 7px;
+        margin: 0;
+    }
+
+    .logo .logo-text {
+        font-size: 21px;
+        letter-spacing: 0.5px;
+    }
+
+    .logo-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+
+    /* Theme Switcher */
+
+    .navbar .theme-switcher {
+        grid-column: 2;
+        grid-row: 1;
+
+        justify-self: end;
+
+        gap: 12px;
+        padding: 5px;
+        margin: 0;
+    }
+
+    .theme-button {
+        width: 13px;
+        height: 13px;
+
+        min-width: 13px;
+        min-height: 13px;
+    }
+
+
+    /* Navigation Links */
+
+    .navbar .nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        display: flex;
+        flex-direction: row;
+
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
+
+        gap: 30px;
+
+        margin: 0;
+        padding: 2px 0 0;
+
+        border-top: 1px solid var(--border);
+    }
+
+    .navbar .nav-links a {
+        font-size: 12px;
+
+        min-height: 44px;
+
+        padding: 0;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE ADJUSTMENTS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .header .navbar {
+        padding-inline: 16px;
+        padding-block: 6px;
+    }
+
+    .logo .logo-text {
+        font-size: 18px;
+    }
+
+    .logo-icon {
+        width: 25px;
+        height: 25px;
+    }
+
+    .navbar .theme-switcher {
+        gap: 12px;
+    }
+
+    .navbar .nav-links {
+        gap: 25px;
+    }
+
+}
+
+
+/* =====================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 360px) {
+
+    .header .navbar {
+        padding-inline: 12px;
+        column-gap: 6px;
+    }
+
+    .logo .logo-text {
+        font-size: 15px;
+    }
+
+    .logo-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .navbar .theme-switcher {
+        gap: 10px;
+    }
+
+}

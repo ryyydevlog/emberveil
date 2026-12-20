@@ -19,7 +19,21 @@ function createEmbers() {
     container.className = "ember-particles";
     container.setAttribute("aria-hidden", "true");
 
-    const particleCount = window.innerWidth < 768 ? 12 : 30;
+    let particleCount;
+
+    if (window.innerWidth <= 600) {
+
+        particleCount = 10;
+
+    } else if (window.innerWidth <= 1024) {
+
+        particleCount = 18;
+
+    } else {
+
+        particleCount = 30;
+
+    }
 
     for (let i = 0; i < particleCount; i++) {
 
