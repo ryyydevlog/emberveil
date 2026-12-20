@@ -1,0 +1,733 @@
+
+/* =====================================
+   EMBERVEIL — HOMEPAGE
+======================================== */
+
+
+/* 01. General */
+
+html {
+    scroll-behavior: smooth;
+}
+
+#authors {
+    scroll-margin-top: 100px;
+}
+
+
+/* 02. Hero Section */
+
+.home-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 85vh;
+    padding: 100px 20px;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.home-hero-content {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    animation: fade-up 1s ease both;
+}
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    color: var(--muted);
+}
+
+.label-line {
+    width: 35px;
+    height: 1px;
+
+    background: var(--accent);
+    opacity: 0.5;
+}
+
+.home-title {
+    margin: 20px 0 5px;
+
+    font-family: var(--font-heading);
+    font-size: clamp(80px, 15vw, 180px);
+    font-weight: 500;
+
+    line-height: 1;
+    letter-spacing: -5px;
+
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+}
+
+.home-title span {
+    color: var(--accent);
+}
+
+.home-tagline {
+    margin-top: 20px;
+
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 4vw, 38px);
+    font-style: italic;
+
+    color: var(--text);
+}
+
+.home-description {
+    max-width: 480px;
+    margin: 25px auto 35px;
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    color: var(--muted);
+}
+
+
+/* 03. Ambient Lighting */
+
+.hero-glow {
+    position: absolute;
+    z-index: -1;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+    filter: blur(130px);
+
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+.crimson-glow {
+    top: -150px;
+    left: -100px;
+
+    background: var(--crimson);
+}
+
+.amber-glow {
+    right: -100px;
+    bottom: -150px;
+
+    background: var(--orange);
+}
+
+.hero-decoration {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+}
+
+.hero-decoration span {
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+
+    opacity: 0.035;
+}
+
+.hero-decoration span:nth-child(2) {
+    width: 600px;
+    height: 600px;
+}
+
+.hero-decoration span:nth-child(3) {
+    width: 750px;
+    height: 750px;
+}
+
+
+/* 04. Scroll Indicator */
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.scroll-indicator span {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    color: var(--muted);
+}
+
+.scroll-line {
+    width: 1px;
+    height: 35px;
+
+    background: linear-gradient(
+        var(--accent),
+        transparent
+    );
+
+    animation: scroll-pulse 2s ease infinite;
+}
+
+@keyframes scroll-pulse {
+
+    0%, 100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+/* 05. Section Headings */
+
+.home-section-heading {
+    margin-bottom: 40px;
+}
+
+.home-section-heading .eyebrow {
+    color: var(--accent);
+}
+
+.home-section-heading h2 {
+    margin: 12px 0;
+
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 500;
+}
+
+.home-section-heading > p:last-child {
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* 06. Author Section */
+
+.home-authors {
+    padding-top: 90px;
+    padding-bottom: 100px;
+
+    border-top: 1px solid var(--border);
+}
+
+.home-author-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.home-author-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 340px;
+    padding: 40px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    overflow: hidden;
+
+    transition: transform 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.home-author-card.crimson {
+    --card-accent: #d33255;
+    --card-rgb: 211, 50, 85;
+}
+
+.home-author-card.amber {
+    --card-accent: #e87932;
+    --card-rgb: 232, 121, 50;
+}
+
+.home-author-card::before {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        rgba(var(--card-rgb), 0.08),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+.home-author-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--card-accent);
+}
+
+.card-index {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    color: var(--muted);
+}
+
+.author-monogram {
+    position: absolute;
+    right: -10px;
+    bottom: -70px;
+
+    font-family: var(--font-heading);
+    font-size: 330px;
+    line-height: 1;
+
+    color: var(--card-accent);
+    opacity: 0.045;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.home-author-info {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.author-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    color: var(--card-accent);
+}
+
+.home-author-info h3 {
+    margin: 15px 0 5px;
+
+    font-family: var(--font-heading);
+    font-size: 65px;
+    font-weight: 500;
+}
+
+.author-focus {
+    margin-bottom: 25px;
+
+    font-size: 11px;
+    color: var(--card-accent);
+}
+
+.author-intro {
+    max-width: 350px;
+
+    margin-bottom: 35px;
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    color: var(--muted);
+}
+
+.home-author-link {
+    align-self: flex-start;
+
+    margin-top: auto;
+
+    font-size: 12px;
+    color: var(--card-accent);
+
+    transition: var(--transition);
+}
+
+.home-author-link:hover {
+    color: var(--text);
+    transform: translateX(4px);
+}
+
+
+/* 07. Writing Philosophy */
+
+.home-philosophy {
+    position: relative;
+
+    padding: 100px 20px;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    background: linear-gradient(
+        135deg,
+        rgba(var(--accent-rgb), 0.025),
+        transparent
+    );
+
+    overflow: hidden;
+}
+
+.philosophy-content {
+    max-width: 700px;
+    text-align: center;
+}
+
+.philosophy-content .eyebrow {
+    color: var(--accent);
+}
+
+.quotation-mark {
+    display: block;
+
+    height: 75px;
+    margin-top: 20px;
+
+    font-family: var(--font-heading);
+    font-size: 130px;
+    line-height: 1;
+
+    color: var(--accent);
+    opacity: 0.3;
+}
+
+.philosophy-content h2 {
+    margin-bottom: 30px;
+
+    font-family: var(--font-heading);
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 400;
+    font-style: italic;
+
+    line-height: 1.15;
+}
+
+.philosophy-content > p:not(.eyebrow) {
+    max-width: 550px;
+    margin: 0 auto 20px;
+
+    font-size: 13px;
+    line-height: 2;
+
+    color: var(--muted);
+}
+
+.philosophy-signature {
+    margin-top: 35px;
+
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-style: italic;
+
+    color: var(--accent);
+}
+
+
+/* 08. Literary Archive */
+
+.home-archive {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.archive-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 65px 25px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    text-align: center;
+}
+
+.archive-symbol {
+    position: relative;
+
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 30px;
+}
+
+.archive-symbol span {
+    position: absolute;
+    inset: 5px;
+
+    border: 1px solid var(--accent);
+
+    transform: rotate(45deg);
+    opacity: 0.4;
+}
+
+.archive-symbol span:nth-child(2) {
+    inset: 15px;
+    transform: rotate(0deg);
+}
+
+.archive-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    color: var(--accent);
+}
+
+.archive-preview h3 {
+    margin: 15px 0;
+
+    font-family: var(--font-heading);
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 500;
+}
+
+.archive-preview > p:not(.archive-label) {
+    max-width: 420px;
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    color: var(--muted);
+}
+
+.archive-status {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+    margin-top: 30px;
+
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    box-shadow: 0 0 12px var(--accent);
+}
+
+
+/* 09. Footer */
+
+.home-footer {
+    padding: 50px 0 25px;
+
+    border-top: 1px solid var(--border);
+}
+
+.home-footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+    padding-bottom: 35px;
+}
+
+.footer-brand p {
+    margin-top: 10px;
+
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-style: italic;
+
+    color: var(--muted);
+}
+
+.footer-navigation {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 25px;
+}
+
+.footer-navigation a {
+    font-size: 12px;
+    color: var(--muted);
+
+    transition: var(--transition);
+}
+
+.footer-navigation a:hover {
+    color: var(--accent);
+}
+
+.home-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 15px;
+    padding-top: 25px;
+
+    border-top: 1px solid var(--border);
+}
+
+.home-footer-bottom p {
+    font-size: 10px;
+    line-height: 1.7;
+
+    color: var(--muted);
+}
+
+
+/* 10. Tablet and Mobile */
+
+@media (max-width: 768px) {
+
+    .home-hero {
+        min-height: 75vh;
+        padding: 80px 15px;
+    }
+
+    .home-title {
+        letter-spacing: -3px;
+    }
+
+    .hero-label {
+        font-size: 8px;
+        letter-spacing: 2px;
+        gap: 10px;
+    }
+
+    .label-line {
+        width: 15px;
+    }
+
+    .home-author-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-author-card {
+        min-height: 300px;
+        padding: 30px;
+    }
+
+    .home-authors,
+    .home-archive {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .home-philosophy {
+        padding: 60px 15px;
+    }
+
+    .home-footer-top,
+    .home-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .home-title {
+        font-size: clamp(55px, 17vw, 85px);
+        letter-spacing: -2px;
+    }
+
+    .hero-label {
+        letter-spacing: 1.5px;
+    }
+
+    .home-description {
+        font-size: 12px;
+    }
+
+    .home-author-info h3 {
+        font-size: 55px;
+    }
+
+    .home-author-card {
+        padding: 25px;
+    }
+
+    .author-focus {
+        font-size: 10px;
+    }
+
+    .archive-preview {
+        padding: 45px 20px;
+    }
+
+}
+
+
+/* 11. Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .home-hero-content,
+    .scroll-line {
+        animation: none;
+    }
+
+    .home-author-card,
+    .home-author-link {
+        transition: none;
+    }
+
+}

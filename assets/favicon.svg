@@ -1,0 +1,33 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 100 100">
+
+    <defs>
+        <linearGradient id="ember"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="100%">
+
+            <stop offset="0%" stop-color="#b91c46"/>
+            <stop offset="100%" stop-color="#e87932"/>
+
+        </linearGradient>
+    </defs>
+
+    <rect x="7" y="7"
+          width="86" height="86"
+          rx="16"
+          fill="#100f11"
+          stroke="url(#ember)"
+          stroke-opacity="0.5"/>
+
+    <text x="50" y="70"
+          font-family="Georgia, serif"
+          font-size="65"
+          text-anchor="middle"
+          fill="url(#ember)">E</text>
+
+    <path d="M27 78H73"
+          stroke="url(#ember)"
+          stroke-width="1"/>
+
+</svg>

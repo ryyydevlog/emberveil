@@ -1,0 +1,178 @@
+
+/* ==============================
+   EMBERVEIL — THEME SYSTEM
+================================= */
+
+
+/* 01. Default Theme */
+
+html[data-theme="default"] {
+    --background: #100f11;
+    --surface: #171518;
+
+    --crimson: #b91c46;
+    --orange: #e87932;
+
+    --text: #f2eae2;
+    --muted: #9e9494;
+    --border: rgba(255, 255, 255, 0.08);
+
+    --accent: #e87932;
+    --accent-rgb: 232, 121, 50;
+
+    --header-bg: rgba(16, 15, 17, 0.85);
+}
+
+
+/* 02. Shykii — Crimson Theme */
+
+html[data-theme="shykii"] {
+    --background: #140e13;
+    --surface: #20131b;
+
+    --crimson: #750f2b;
+    --orange: #e4426a;
+
+    --text: #f4e5eb;
+    --muted: #ad929d;
+    --border: rgba(228, 66, 106, 0.15);
+
+    --accent: #e4426a;
+    --accent-rgb: 228, 66, 106;
+
+    --header-bg: rgba(20, 14, 19, 0.85);
+}
+
+
+/* 03. Lurima — Amber Theme */
+
+html[data-theme="lurima"] {
+    --background: #16110d;
+    --surface: #241a13;
+
+    --crimson: #994519;
+    --orange: #ffad66;
+
+    --text: #f8eadc;
+    --muted: #b5a08e;
+    --border: rgba(255, 173, 102, 0.15);
+
+    --accent: #ffad66;
+    --accent-rgb: 255, 173, 102;
+
+    --header-bg: rgba(22, 17, 13, 0.85);
+}
+
+
+/* 04. Theme Gradient */
+
+html[data-theme] {
+    --gradient: linear-gradient(
+        135deg,
+        var(--crimson),
+        var(--orange)
+    );
+}
+
+
+/* 05. Dynamic Components */
+
+.header {
+    background: var(--header-bg);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.btn-primary {
+    border-color: rgba(var(--accent-rgb), 0.4);
+    background: rgba(var(--accent-rgb), 0.04);
+}
+
+.btn-primary:hover {
+    border-color: var(--accent);
+    background: rgba(var(--accent-rgb), 0.1);
+}
+
+.text-link {
+    color: var(--accent);
+}
+
+.quote-section {
+    background: linear-gradient(
+        90deg,
+        rgba(var(--accent-rgb), 0.02),
+        rgba(var(--accent-rgb), 0.06)
+    );
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--background);
+}
+
+
+/* 06. Smooth Theme Transitions */
+
+body,
+.header,
+.footer,
+.author-card,
+.empty-library,
+.quote-section {
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease;
+}
+
+
+/* 07. Theme Switcher */
+
+.theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.theme-button {
+    width: 17px;
+    height: 17px;
+
+    border: 2px solid transparent;
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme-button[data-set-theme="default"] {
+    background: linear-gradient(
+        135deg,
+        #b91c46,
+        #e87932
+    );
+}
+
+.theme-button[data-set-theme="shykii"] {
+    background: #d33255;
+}
+
+.theme-button[data-set-theme="lurima"] {
+    background: #e87932;
+}
+
+.theme-button:hover {
+    transform: scale(1.15);
+}
+
+.theme-button.active {
+    outline: 1px solid var(--text);
+    outline-offset: 3px;
+}
+
+.theme-button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
+}

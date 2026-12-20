@@ -1,0 +1,583 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+
+/* ==============================
+   01. Global Variables
+================================= */
+
+:root {
+    --background: #100f11;
+    --surface: #171518;
+
+    --crimson: #b91c46;
+    --orange: #e87932;
+
+    --text: #f2eae2;
+    --muted: #9e9494;
+    --border: rgba(255, 255, 255, 0.08);
+
+    --gradient: linear-gradient(
+        135deg,
+        var(--crimson),
+        var(--orange)
+    );
+
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Inter', sans-serif;
+
+    --transition: 0.3s ease;
+}
+
+
+/* ==============================
+   02. Reset & Base
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+::selection {
+    background: var(--crimson);
+    color: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   03. Navigation
+================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: rgba(16, 15, 17, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    position: relative;
+    color: var(--muted);
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--gradient);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* ==============================
+   04. Hero Section
+================================= */
+
+.hero {
+    min-height: 78vh;
+    padding: 100px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    text-align: center;
+}
+
+.hero::before,
+.hero::after {
+    content: '';
+    position: absolute;
+
+    width: 550px;
+    height: 550px;
+
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.12;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero::before {
+    background: var(--crimson);
+    top: -100px;
+    left: -200px;
+}
+
+.hero::after {
+    background: var(--orange);
+    bottom: -150px;
+    right: -200px;
+}
+
+.hero-content {
+    max-width: 800px;
+    animation: fade-up 1s ease both;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.hero-title {
+    font-size: clamp(80px, 13vw, 160px);
+    font-weight: 500;
+    letter-spacing: -4px;
+
+    margin: 20px 0 5px;
+
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-tagline {
+    font-size: clamp(25px, 4vw, 42px);
+    font-style: italic;
+    font-weight: 400;
+
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    max-width: 500px;
+    margin: 0 auto 35px;
+
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+}
+
+
+/* ==============================
+   05. Buttons
+================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 13px 28px;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    transition: var(--transition);
+}
+
+.btn-primary {
+    border-color: rgba(232, 121, 50, 0.4);
+    background: rgba(232, 121, 50, 0.04);
+}
+
+.btn-primary:hover {
+    border-color: var(--orange);
+    background: rgba(232, 121, 50, 0.1);
+    transform: translateY(-3px);
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 25px;
+
+    color: var(--orange);
+    font-size: 13px;
+
+    transition: var(--transition);
+}
+
+.text-link:hover {
+    color: var(--text);
+}
+
+
+/* ==============================
+   06. Section Headings
+================================= */
+
+.section-heading {
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: clamp(35px, 5vw, 54px);
+    margin: 12px 0;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ==============================
+   07. Authors Section
+================================= */
+
+.authors-section {
+    padding: 90px 0;
+    border-top: 1px solid var(--border);
+}
+
+.author-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.author-card {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 300px;
+    padding: 40px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    transition: var(--transition);
+}
+
+.author-card.crimson {
+    --author-color: #d33255;
+
+    background: linear-gradient(
+        135deg,
+        rgba(185, 28, 70, 0.12),
+        var(--surface)
+    );
+
+    border-color: rgba(185, 28, 70, 0.25);
+}
+
+.author-card.amber {
+    --author-color: #e87932;
+
+    background: linear-gradient(
+        135deg,
+        rgba(232, 121, 50, 0.12),
+        var(--surface)
+    );
+
+    border-color: rgba(232, 121, 50, 0.25);
+}
+
+.author-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--author-color);
+}
+
+.author-number {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+
+    font-family: var(--font-heading);
+    font-size: 65px;
+
+    color: var(--author-color);
+    opacity: 0.12;
+}
+
+.author-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--author-color);
+}
+
+.author-card h3 {
+    font-size: 58px;
+    margin: 15px 0;
+}
+
+.author-description {
+    max-width: 350px;
+    margin-bottom: 30px;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.author-link {
+    color: var(--author-color);
+    font-size: 12px;
+
+    transition: var(--transition);
+}
+
+.author-link:hover {
+    color: var(--text);
+}
+
+
+/* ==============================
+   08. Novel Library
+================================= */
+
+.novels-section {
+    padding: 90px 0;
+    border-top: 1px solid var(--border);
+}
+
+.empty-library {
+    padding: 60px 20px;
+
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+
+    text-align: center;
+    background: var(--surface);
+}
+
+.empty-library p {
+    color: var(--muted);
+}
+
+.empty-library span {
+    display: block;
+    margin-top: 8px;
+
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-style: italic;
+}
+
+
+/* ==============================
+   09. Closing Quote
+================================= */
+
+.quote-section {
+    padding: 100px 25px;
+    text-align: center;
+
+    background: linear-gradient(
+        90deg,
+        rgba(185, 28, 70, 0.04),
+        rgba(232, 121, 50, 0.04)
+    );
+
+    border-top: 1px solid var(--border);
+}
+
+.quote-section blockquote {
+    font-family: var(--font-heading);
+    font-size: clamp(30px, 5vw, 48px);
+    font-style: italic;
+}
+
+.quote-section p {
+    margin-top: 15px;
+
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+
+/* ==============================
+   10. Footer
+================================= */
+
+.footer {
+    padding: 45px 0;
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-content p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer-content .copyright {
+    margin-top: 25px;
+    font-size: 10px;
+}
+
+
+/* ==============================
+   11. Animations
+================================= */
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ==============================
+   12. Responsive Design
+================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 15px 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 70vh;
+        padding: 70px 20px;
+    }
+
+    .hero-title {
+        font-size: clamp(60px, 15vw, 100px);
+        letter-spacing: -2px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .author-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .author-card {
+        padding: 30px;
+        min-height: 270px;
+    }
+
+    .authors-section,
+    .novels-section {
+        padding: 60px 0;
+    }
+
+    .quote-section {
+        padding: 70px 20px;
+    }
+
+}

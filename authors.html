@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover the authors behind Emberveil, Shykii and Lurima.">
+
+    <title>Authors | Emberveil</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/authors.css">
+    <link rel="stylesheet" href="css/effects.css">
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <script src="js/theme.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                Ember<span>veil</span>
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="authors.html" class="active">
+                        Authors
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="theme-switcher">
+
+                <button type="button"
+                        class="theme-button"
+                        data-set-theme="default"
+                        aria-label="Emberveil Theme">
+                </button>
+
+                <button type="button"
+                        class="theme-button"
+                        data-set-theme="shykii"
+                        aria-label="Shykii Theme">
+                </button>
+
+                <button type="button"
+                        class="theme-button"
+                        data-set-theme="lurima"
+                        aria-label="Lurima Theme">
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- Author Selection -->
+
+        <section class="author-selector container">
+
+            <p class="eyebrow">
+                The Literary Collective
+            </p>
+
+            <div class="author-tabs">
+
+                <a href="authors.html?author=shykii"
+                   class="author-tab"
+                   data-author-tab="shykii">
+                    Shykii
+                </a>
+
+                <a href="authors.html?author=lurima"
+                   class="author-tab"
+                   data-author-tab="lurima">
+                    Lurima
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Author Profile -->
+
+        <section class="author-profile container">
+
+            <div class="profile-decoration"></div>
+
+            <div class="avatar-frame">
+
+                <div class="author-avatar" id="author-avatar">
+
+                    <span id="author-initial"></span>
+
+                </div>
+
+            </div>
+
+            <p class="eyebrow" id="author-title"></p>
+
+            <h1 id="author-name">Loading...</h1>
+
+            <p class="profile-role" id="author-role"></p>
+
+            <div class="profile-divider"></div>
+
+            <blockquote id="author-quote"></blockquote>
+
+        </section>
+
+
+        <!-- Biography -->
+
+        <section class="author-section container">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    01 / Biography
+                </p>
+
+                <h2>Behind the words.</h2>
+
+            </div>
+
+            <p id="author-bio" class="biography-text"></p>
+
+            <div class="genre-list" id="author-genres"></div>
+
+        </section>
+
+
+        <!-- Writing Specialties -->
+
+        <section class="author-section container">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    02 / Writing Focus
+                </p>
+
+                <h2>The art of storytelling.</h2>
+
+                <p class="section-description">
+                    The elements that shape each story.
+                </p>
+
+            </div>
+
+            <div class="specialty-grid"
+                 id="author-specialties">
+            </div>
+
+        </section>
+
+
+        <!-- Writing Philosophy -->
+
+        <section class="author-philosophy">
+
+            <div class="container philosophy-inner">
+
+                <p class="eyebrow">
+                    03 / Writing Philosophy
+                </p>
+
+                <span class="philosophy-mark">&ldquo;</span>
+
+                <blockquote id="author-philosophy"></blockquote>
+
+                <p class="author-signature"
+                   id="author-signature">
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Written Works -->
+
+        <section class="author-section container">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    04 / Written Works
+                </p>
+
+                <h2>Stories from the quill.</h2>
+
+            </div>
+
+            <div class="works-preview">
+
+                <div class="works-symbol"></div>
+
+                <p class="eyebrow">
+                    In Development
+                </p>
+
+                <h3>Worlds waiting to be discovered.</h3>
+
+                <p>
+                    New stories are currently taking shape.
+                    The collection will be revealed in time.
+                </p>
+
+                <div class="works-status">
+
+                    <span></span>
+
+                    Coming Soon
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Author Connections -->
+
+        <section class="author-section container"
+                id="connections-section"
+                hidden>
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    05 / Connections
+                </p>
+
+                <h2>Beyond the pages.</h2>
+
+                <p class="section-description">
+                    Connect beyond the written words.
+                </p>
+
+            </div>
+
+            <div class="social-grid" id="author-socials"></div>
+
+        </section>
+
+        <!-- Other Author -->
+
+        <section class="other-author container">
+
+            <p class="eyebrow">
+                Another Perspective
+            </p>
+
+            <p class="other-author-description">
+                Every storyteller sees the world differently.
+            </p>
+
+            <a href="authors.html"
+               class="other-author-card"
+               id="other-author-link">
+
+                <div>
+
+                    <p id="other-author-title"></p>
+
+                    <h2 id="other-author-name"></h2>
+
+                </div>
+
+                <span class="other-author-arrow">
+                    &rarr;
+                </span>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer author-footer">
+
+        <div class="container">
+
+            <div class="author-footer-top">
+
+                <div>
+
+                    <a href="index.html" class="logo">
+                        Ember<span>veil</span>
+                    </a>
+
+                    <p>Two voices. Worlds untold.</p>
+
+                </div>
+
+                <div class="author-footer-links">
+
+                    <a href="index.html">Home</a>
+
+                    <a href="authors.html?author=shykii">
+                        Shykii
+                    </a>
+
+                    <a href="authors.html?author=lurima">
+                        Lurima
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="author-footer-bottom">
+
+                <p>
+                    &copy; <span class="current-year">2026</span> Emberveil.
+                    Shykii &amp; Lurima.
+                </p>
+
+                <p>
+                    Written with purpose.
+                    Shared with the world.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="js/authors.js"></script>
+    <script src="js/effects.js"></script>
+
+</body>
+
+</html>

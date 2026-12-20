@@ -1,0 +1,84 @@
+
+{
+    "shykii": {
+        "name": "Shykii",
+        "initial": "S",
+        "title": "The Crimson Quill",
+        "role": "Author & Storyteller",
+        "theme": "shykii",
+        "avatar": "assets/authors/shykii.jpg",
+        "socials": {
+        "Discord": "",
+        "GitHub": "https://github.com/ryyydevlog"
+        },
+
+        "bio": "Shykii explores the darker corners of imagination through intricate mysteries, psychological depth, and complex storytelling. His writing delves into human nature, hidden truths, and the uncertainty that lies between perception and reality. Through layered narratives and meaningful conflicts, he seeks to create stories that leave readers questioning long after the final page.",
+
+        "quote": "Some stories are meant to be felt, not understood.",
+
+        "philosophy": "I believe the most compelling stories are those that challenge what we think we know. Behind every decision lies a motive, behind every truth lies another perspective, and behind every character lies a story waiting to be understood.",
+
+        "genres": [
+            "Mystery",
+            "Psychological",
+            "Drama",
+            "Fantasy"
+        ],
+
+        "specialties": [
+            {
+                "title": "Mystery",
+                "description": "Unravelling hidden truths through secrets, uncertainty, and carefully connected narratives."
+            },
+            {
+                "title": "Psychology",
+                "description": "Exploring the human mind, internal conflicts, motivations, and emotional complexity."
+            },
+            {
+                "title": "Complexity",
+                "description": "Creating layered narratives where perspectives, choices, and consequences intertwine."
+            }
+        ]
+    },
+
+    "lurima": {
+        "name": "Lurima",
+        "initial": "L",
+        "title": "The Amber Quill",
+        "role": "Worldbuilder & Storyteller",
+        "theme": "lurima",
+        "avatar": "assets/authors/lurima.jpg",
+        "socials": {
+        "Discord": "",
+        "GitHub": ""
+        },
+
+        "bio": "Lurima crafts stories where intricate lore, human emotions, and character development intertwine. His writing explores the histories that shape worlds, the experiences that define individuals, and the emotional connections that give every journey meaning. Beyond telling stories, he seeks to create worlds that feel alive, with characters whose lives linger in the minds of readers long after the final page.",
+
+        "quote": "A world is remembered not for its vastness, but for the lives within it.",
+
+        "philosophy": "A fictional world becomes meaningful through the people who inhabit it. Its history gives it depth, its characters give it purpose, and its emotions give readers a reason to remember it. Every story should feel like a life worth experiencing.",
+
+        "genres": [
+            "Worldbuilding",
+            "Rich Lore",
+            "Emotional Depth",
+            "Character-Driven"
+        ],
+
+        "specialties": [
+            {
+                "title": "Lore",
+                "description": "Building immersive worlds with meaningful histories, cultures, and interconnected details."
+            },
+            {
+                "title": "Emotion",
+                "description": "Creating experiences that resonate through relationships, struggles, and meaningful moments."
+            },
+            {
+                "title": "Character",
+                "description": "Developing believable individuals whose choices, growth, and journeys shape their worlds."
+            }
+        ]
+    }
+}

@@ -1,0 +1,267 @@
+
+/* =====================================
+   EMBERVEIL — VISUAL POLISH
+======================================== */
+
+
+/* 01. Custom Scrollbar */
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--background);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+
+/* 02. Text Selection */
+
+::selection {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+
+/* 03. Keyboard Accessibility */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+
+/* 04. Page Entrance */
+
+main {
+    animation: page-entrance 0.7s ease both;
+}
+
+@keyframes page-entrance {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* 05. Ambient Particles */
+
+.ember-particles {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ember-particle {
+    position: absolute;
+    bottom: -15px;
+
+    background: var(--accent);
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px var(--accent);
+
+    opacity: 0;
+
+    animation-name: ember-float;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+html[data-theme="default"] .ember-particle:nth-child(odd) {
+    background: var(--crimson);
+    box-shadow: 0 0 8px var(--crimson);
+}
+
+html[data-theme="default"] .ember-particle:nth-child(even) {
+    background: var(--orange);
+    box-shadow: 0 0 8px var(--orange);
+}
+
+@keyframes ember-float {
+
+    0% {
+        transform: translate(0, 0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.35;
+    }
+
+    80% {
+        opacity: 0.2;
+    }
+
+    100% {
+        transform: translate(
+            var(--drift),
+            -110vh
+        );
+
+        opacity: 0;
+    }
+
+}
+
+
+/* 06. Scroll Reveal */
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+.scroll-reveal.revealed,
+.scroll-reveal:focus-within {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* 07. Theme Transitions */
+
+body,
+.header,
+.footer,
+.home-author-card,
+.specialty-card,
+.archive-preview,
+.works-preview,
+.other-author-card {
+    transition: background-color 0.35s ease,
+                border-color 0.35s ease,
+                color 0.35s ease,
+                transform 0.35s ease;
+}
+
+
+/* 08. Navigation */
+
+.navbar {
+    gap: 20px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.theme-switcher {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+}
+
+
+/* 09. Mobile Navigation */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        display: flex;
+        flex-wrap: wrap;
+
+        justify-content: space-between;
+
+        gap: 15px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .navbar .logo {
+        order: 1;
+        font-size: 26px;
+    }
+
+    .navbar .theme-switcher {
+        order: 2;
+        gap: 10px;
+    }
+
+    .navbar .nav-links {
+        order: 3;
+
+        display: flex;
+        justify-content: center;
+
+        width: 100%;
+        gap: 35px;
+
+        padding-top: 12px;
+
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .theme-button {
+        width: 15px;
+        height: 15px;
+
+        min-width: 15px;
+        min-height: 15px;
+    }
+
+}
+
+
+/* 10. Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    main {
+        animation: none;
+    }
+
+    .ember-particles {
+        display: none;
+    }
+
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
