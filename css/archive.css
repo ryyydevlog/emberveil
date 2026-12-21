@@ -1,0 +1,823 @@
+
+/* ========================================
+   EMBERVEIL — THE LITERARY ARCHIVE
+   ======================================== */
+
+
+/* 01. Archive Hero */
+
+.archive-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 110px 0 65px;
+    text-align: center;
+}
+
+.archive-hero-glow {
+    position: absolute;
+    top: -250px;
+    left: 50%;
+    width: 900px;
+    height: 650px;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        ellipse,
+        rgba(var(--accent-rgb, 232, 121, 50), 0.09),
+        transparent 65%
+    );
+    pointer-events: none;
+}
+
+.archive-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.archive-hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 20px 0;
+    letter-spacing: -3px;
+}
+
+.archive-hero h1 span {
+    color: var(--accent);
+}
+
+.archive-tagline {
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-style: italic;
+    color: var(--text);
+}
+
+.archive-description {
+    max-width: 550px;
+    margin: 18px auto 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+.archive-hero-divider {
+    width: 65px;
+    height: 1px;
+    background: var(--gradient);
+    margin: 35px auto 0;
+}
+
+
+/* 02. Archive Statistics */
+
+.archive-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1050px;
+    gap: 15px;
+}
+
+.archive-stat {
+    position: relative;
+    padding: 28px 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.archive-stat:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.archive-stat-number {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.2;
+}
+
+.archive-stat-label {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* 03. Literary Collection */
+
+.archive-section {
+    padding-top: 90px;
+    padding-bottom: 100px;
+}
+
+.archive-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.archive-section-heading h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.archive-section-heading p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+
+/* 04. Search and Controls */
+
+.archive-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.archive-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    padding: 0 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    transition: var(--transition);
+}
+
+.archive-search:focus-within {
+    border-color: var(--accent);
+}
+
+.archive-search svg {
+    flex-shrink: 0;
+}
+
+.archive-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 16px 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+}
+
+.archive-search input::placeholder {
+    color: var(--muted);
+}
+
+.archive-selects {
+    display: flex;
+    gap: 12px;
+}
+
+.archive-selects select {
+    padding: 15px 35px 15px 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color-scheme: dark;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.archive-selects select:hover,
+.archive-selects select:focus {
+    border-color: var(--accent);
+}
+
+.archive-selects select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+
+/* 05. Format Filters */
+
+.archive-format-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.format-filter {
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.format-filter:hover {
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+.format-filter.active {
+    color: var(--accent);
+    background: rgba(var(--accent-rgb, 232, 121, 50), 0.08);
+    border-color: var(--accent);
+}
+
+
+/* 06. Results Information */
+
+.archive-results {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.archive-results p {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+#reset-filters {
+    padding: 5px 0;
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+#reset-filters:hover {
+    text-decoration: underline;
+}
+
+
+/* 07. Literary Grid */
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+
+/* 08. Work Colour Identities */
+
+.work-card {
+    --work-accent: #e87932;
+    --work-rgb: 232, 121, 50;
+}
+
+.work-card[data-work-theme="shykii"] {
+    --work-accent: #e4426a;
+    --work-rgb: 228, 66, 106;
+}
+
+.work-card[data-work-theme="lurima"] {
+    --work-accent: #ffad66;
+    --work-rgb: 255, 173, 102;
+}
+
+.work-card[data-work-theme="default"] {
+    --work-accent: #e87932;
+    --work-rgb: 232, 121, 50;
+}
+
+
+/* 09. Literary Cards */
+
+.work-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 330px;
+    padding: 32px;
+    background: linear-gradient(
+        135deg,
+        rgba(var(--work-rgb), 0.045),
+        transparent 65%
+    ), var(--surface);
+    border: 1px solid rgba(var(--work-rgb), 0.15);
+    border-radius: 12px;
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.work-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--work-accent);
+    opacity: 0.5;
+    transition: var(--transition);
+}
+
+.work-card[data-work-theme="default"]::before {
+    background: linear-gradient(
+        90deg,
+        #b91c46,
+        #e87932
+    );
+}
+
+.work-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(var(--work-rgb), 0.4);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.work-card:hover::before {
+    opacity: 1;
+}
+
+
+/* 10. Work Header */
+
+.work-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.work-type {
+    color: var(--work-accent);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.work-icon {
+    color: var(--work-accent);
+    opacity: 0.8;
+    font-size: 1.4rem;
+}
+
+.work-card-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.work-authors {
+    color: var(--work-accent);
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+}
+
+.work-description {
+    color: var(--muted);
+    font-size: 0.87rem;
+    line-height: 1.85;
+    margin-bottom: 22px;
+}
+
+
+/* 11. Cover Artwork */
+
+.work-cover {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    border-radius: 7px;
+    margin-bottom: 25px;
+}
+
+.work-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.work-card:hover .work-cover img {
+    transform: scale(1.04);
+}
+
+
+/* 12. Literary Tags */
+
+.work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 25px;
+}
+
+.work-tag {
+    padding: 5px 10px;
+    background: rgba(var(--work-rgb), 0.06);
+    border: 1px solid rgba(var(--work-rgb), 0.12);
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 0.68rem;
+}
+
+
+/* 13. Work Footer */
+
+.work-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.work-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+.work-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--work-accent);
+    border-radius: 50%;
+}
+
+.work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--work-accent);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.work-link:hover {
+    gap: 13px;
+}
+
+.work-link[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: default;
+}
+
+
+/* 14. Loading State */
+
+.archive-loading {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.archive-loader {
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: archive-spin 0.8s linear infinite;
+}
+
+@keyframes archive-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* 15. Empty State */
+
+.archive-empty {
+    padding: 75px 20px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+}
+
+.archive-empty[hidden] {
+    display: none;
+}
+
+.archive-empty-symbol {
+    display: block;
+    color: var(--accent);
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.archive-empty h3 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.archive-empty p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+#empty-reset {
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: var(--accent);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#empty-reset:hover {
+    background: rgba(var(--accent-rgb, 232, 121, 50), 0.08);
+}
+
+
+/* 16. Closing Section */
+
+.archive-closing {
+    padding: 85px 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    background: radial-gradient(
+        ellipse at bottom,
+        rgba(var(--accent-rgb, 232, 121, 50), 0.04),
+        transparent 65%
+    );
+}
+
+.archive-closing-symbol {
+    display: block;
+    color: var(--accent);
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+}
+
+.archive-closing h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.archive-closing p {
+    max-width: 450px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.9;
+}
+
+.archive-signature {
+    display: block;
+    margin-top: 25px;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--accent);
+}
+
+
+/* 17. Keyboard Accessibility */
+
+.archive-section button:focus-visible,
+.archive-section select:focus-visible,
+.archive-section a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* 18. Tablet Layout */
+
+@media (max-width: 1024px) {
+
+    .archive-hero {
+        padding: 85px 0 55px;
+    }
+
+    .archive-section {
+        padding-top: 65px;
+        padding-bottom: 75px;
+    }
+
+    .archive-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .archive-selects select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .work-card {
+        padding: 25px;
+    }
+
+    .archive-grid {
+        gap: 18px;
+    }
+
+}
+
+
+/* 19. Mobile Layout */
+
+@media (max-width: 600px) {
+
+    .archive-hero {
+        padding: 65px 0 40px;
+    }
+
+    .archive-hero h1 {
+        font-size: 3.6rem;
+        letter-spacing: -2px;
+    }
+
+    .archive-description {
+        font-size: 0.8rem;
+    }
+
+    .archive-statistics {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .archive-stat {
+        padding: 20px 10px;
+    }
+
+    .archive-stat-number {
+        font-size: 2.2rem;
+    }
+
+    .archive-stat-label {
+        font-size: 0.65rem;
+    }
+
+    .archive-section {
+        padding-top: 55px;
+        padding-bottom: 60px;
+    }
+
+    .archive-section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .archive-section-heading h2 {
+        font-size: 2.6rem;
+    }
+
+    .archive-section-heading p {
+        font-size: 0.78rem;
+    }
+
+    .archive-selects {
+        gap: 8px;
+    }
+
+    .archive-selects select {
+        width: 50%;
+        padding: 13px 10px;
+        font-size: 0.75rem;
+    }
+
+    .archive-format-filters {
+        gap: 7px;
+    }
+
+    .format-filter {
+        padding: 9px 13px;
+        font-size: 0.72rem;
+    }
+
+    .archive-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .work-card {
+        padding: 24px;
+        min-height: 290px;
+    }
+
+    .work-card-title {
+        font-size: 2rem;
+    }
+
+    .work-description {
+        font-size: 0.82rem;
+    }
+
+    .work-cover {
+        height: 190px;
+    }
+
+    .archive-closing {
+        padding: 60px 15px;
+    }
+
+}
+
+
+/* 20. Small Mobile Devices */
+
+@media (max-width: 360px) {
+
+    .archive-hero h1 {
+        font-size: 3rem;
+    }
+
+    .work-card {
+        padding: 18px;
+    }
+
+    .format-filter {
+        padding: 8px 10px;
+    }
+
+    .work-card-title {
+        font-size: 1.8rem;
+    }
+
+}
+
+
+/* 21. Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .work-card,
+    .work-cover img,
+    .archive-stat,
+    .work-link {
+        transition: none;
+    }
+
+    .work-card:hover,
+    .archive-stat:hover,
+    .work-card:hover .work-cover img {
+        transform: none;
+    }
+
+    .archive-loader {
+        animation: none;
+    }
+
+}

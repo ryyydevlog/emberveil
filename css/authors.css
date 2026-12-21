@@ -696,3 +696,286 @@
     }
 
 }
+
+
+/* ========================================
+   AUTHOR LITERARY COLLECTION
+   ======================================== */
+
+.author-collection {
+    padding-top: 70px;
+    padding-bottom: 80px;
+}
+
+.author-collection [hidden] {
+    display: none !important;
+}
+
+.author-collection-heading {
+    margin-bottom: 35px;
+}
+
+.author-collection-heading .eyebrow {
+    color: var(--accent);
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+}
+
+.author-collection-heading h2 {
+    margin: 12px 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 500;
+}
+
+.author-collection-heading p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+
+/* Collection Grid */
+
+.author-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* Literary Cards */
+
+.author-literary-card {
+    --work-accent: var(--accent);
+    --work-gradient: var(--gradient);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 270px;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.author-literary-card[data-work-theme="shykii"] {
+    --work-accent: #e4426a;
+    --work-gradient: #e4426a;
+}
+
+.author-literary-card[data-work-theme="lurima"] {
+    --work-accent: #ffad66;
+    --work-gradient: #ffad66;
+}
+
+.author-literary-card[data-work-theme="default"] {
+    --work-accent: #e87932;
+    --work-gradient: linear-gradient(
+        90deg,
+        #b91c46,
+        #e87932
+    );
+}
+
+.author-literary-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--work-gradient);
+}
+
+.author-literary-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--work-accent);
+}
+
+
+/* Work Information */
+
+.author-literary-type {
+    margin-bottom: 20px;
+    color: var(--work-accent);
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.author-literary-title {
+    margin-bottom: 12px;
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+.author-literary-authors {
+    margin-bottom: 18px;
+    color: var(--work-accent);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-style: italic;
+}
+
+.author-literary-description {
+    margin-bottom: 25px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.8;
+}
+
+
+/* Card Footer */
+
+.author-literary-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.author-literary-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 0.7rem;
+}
+
+.author-literary-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--work-accent);
+    border-radius: 50%;
+}
+
+.author-literary-link {
+    color: var(--work-accent);
+    font-size: 0.75rem;
+    text-decoration: none;
+}
+
+.author-literary-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.author-literary-link[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: default;
+}
+
+
+/* Loading State */
+
+.author-collection-loading {
+    grid-column: 1 / -1;
+    padding: 50px 20px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+
+/* Empty State */
+
+.author-collection-empty {
+    padding: 55px 25px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.author-collection-empty > span {
+    display: block;
+    margin-bottom: 20px;
+    color: var(--accent);
+    font-size: 1.8rem;
+}
+
+.author-collection-empty h3 {
+    margin-bottom: 12px;
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 500;
+}
+
+.author-collection-empty p {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.8;
+}
+
+
+/* Archive Link */
+
+.author-collection-footer {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.author-collection-footer a {
+    color: var(--accent);
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.author-collection-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+
+/* Responsive Layout */
+
+@media (max-width: 600px) {
+
+    .author-collection {
+        padding-top: 45px;
+        padding-bottom: 55px;
+    }
+
+    .author-collection-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .author-literary-card {
+        min-height: 240px;
+        padding: 22px;
+    }
+
+    .author-literary-title {
+        font-size: 1.8rem;
+    }
+
+    .author-collection-heading h2 {
+        font-size: 2.6rem;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .author-literary-card {
+        transition: none;
+    }
+
+    .author-literary-card:hover {
+        transform: none;
+    }
+
+}

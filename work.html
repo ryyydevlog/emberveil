@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Literary Work | Emberveil</title>
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/work.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/theme.js"></script>
+
+</head>
+
+<body class="work-page">
+
+    <!-- Navigation -->
+
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                <img src="assets/favicon.svg" class="logo-icon" alt="">
+                <span class="logo-text">Ember<span>veil</span></span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="index.html">Home</a>
+                <a href="authors.html">Authors</a>
+                <a href="archive.html" class="active">Archive</a>
+                <a href="chronicle.html">Chronicle</a>
+
+            </div>
+
+            <div class="theme-switcher">
+
+                <button
+                    type="button"
+                    class="theme-button"
+                    data-set-theme="default"
+                    aria-label="Emberveil theme">
+                </button>
+
+                <button
+                    type="button"
+                    class="theme-button"
+                    data-set-theme="shykii"
+                    aria-label="Crimson theme">
+                </button>
+
+                <button
+                    type="button"
+                    class="theme-button"
+                    data-set-theme="lurima"
+                    aria-label="Amber theme">
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- Back Navigation -->
+
+        <div class="work-back-navigation container">
+
+            <a href="archive.html">
+                &larr; Back to the Archive
+            </a>
+
+        </div>
+
+
+        <!-- Loading State -->
+
+        <section class="work-loading container" id="work-loading">
+
+            <div class="work-loader"></div>
+
+            <p>Unveiling the story...</p>
+
+        </section>
+
+
+        <!-- Error State -->
+
+        <section class="work-error container" id="work-error" hidden>
+
+            <span class="work-error-symbol">✦</span>
+
+            <h1>A Story Yet Untold.</h1>
+
+            <p id="work-error-message">
+                This literary work could not be found.
+            </p>
+
+            <a href="archive.html" class="btn btn-primary">
+                Return to the Archive
+            </a>
+
+        </section>
+
+
+        <!-- Dynamic Work Details -->
+
+        <div id="work-details" hidden>
+
+            <!-- Work Hero -->
+
+            <section class="work-hero">
+
+                <div class="work-hero-glow"></div>
+
+                <div class="work-hero-layout container">
+
+                    <!-- Cover Artwork -->
+
+                    <div class="work-cover-container">
+
+                        <img
+                            id="work-cover-image"
+                            class="work-cover-image"
+                            alt=""
+                            hidden>
+
+                        <!-- Fallback Cover -->
+
+                        <div class="work-cover-placeholder"
+                             id="work-cover-placeholder">
+
+                            <div class="cover-decoration"></div>
+
+                            <span class="cover-symbol">✦</span>
+
+                            <span class="cover-brand">
+                                EMBERVEIL
+                            </span>
+
+                            <h2 id="cover-title"></h2>
+
+                            <span id="cover-authors"></span>
+
+                            <div class="cover-bottom-decoration"></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Main Information -->
+
+                    <div class="work-hero-information">
+
+                        <span class="eyebrow" id="work-type">
+                            LITERARY WORK
+                        </span>
+
+                        <h1 id="work-title"></h1>
+
+                        <div class="work-author-credits"
+                             id="work-author-credits">
+                        </div>
+
+                        <p class="work-short-description"
+                           id="work-description">
+                        </p>
+
+                        <!-- Metadata -->
+
+                        <div class="work-metadata">
+
+                            <span class="work-publication-status"
+                                  id="work-status">
+                            </span>
+
+                            <span id="work-language"></span>
+
+                            <span id="work-chapter-count"></span>
+
+                        </div>
+
+                        <!-- Genres and Tags -->
+
+                        <div class="work-genres"
+                             id="work-genres">
+                        </div>
+
+                        <!-- Reading Actions -->
+
+                        <div class="work-actions">
+
+                            <a id="start-reading"
+                               class="btn btn-primary"
+                               hidden>
+
+                                Start Reading &rarr;
+
+                            </a>
+
+                            <button
+                                type="button"
+                                class="work-unavailable-button"
+                                id="reading-unavailable"
+                                disabled
+                                hidden>
+
+                                Awaiting Publication
+
+                            </button>
+
+                            <a href="#chapter-directory"
+                               class="work-chapters-button"
+                               id="view-chapters">
+
+                                View Chapters
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Work Statistics -->
+
+            <section class="work-statistics container">
+
+                <div class="work-stat">
+
+                    <span class="work-stat-value"
+                          id="stat-chapters">
+                        00
+                    </span>
+
+                    <span class="work-stat-label">
+                        Published Chapters
+                    </span>
+
+                </div>
+
+                <div class="work-stat">
+
+                    <span class="work-stat-value"
+                          id="stat-authors">
+                        00
+                    </span>
+
+                    <span class="work-stat-label">
+                        Authors
+                    </span>
+
+                </div>
+
+                <div class="work-stat">
+
+                    <span class="work-stat-value"
+                          id="stat-published">
+                        —
+                    </span>
+
+                    <span class="work-stat-label">
+                        First Published
+                    </span>
+
+                </div>
+
+                <div class="work-stat">
+
+                    <span class="work-stat-value"
+                          id="stat-updated">
+                        —
+                    </span>
+
+                    <span class="work-stat-label">
+                        Last Updated
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- Synopsis -->
+
+            <section class="work-synopsis-section container">
+
+                <div class="work-section-heading">
+
+                    <span class="eyebrow">
+                        BEYOND THE COVER
+                    </span>
+
+                    <h2>The Synopsis<span>.</span></h2>
+
+                </div>
+
+                <div class="work-synopsis-content"
+                     id="work-synopsis">
+
+                    <p>
+                        The official synopsis has yet to be unveiled.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Authors -->
+
+            <section class="work-authors-section container">
+
+                <div class="work-section-heading">
+
+                    <span class="eyebrow">
+                        BEHIND THE WORDS
+                    </span>
+
+                    <h2>The Authors<span>.</span></h2>
+
+                </div>
+
+                <div class="work-authors-grid"
+                     id="work-authors-grid">
+                </div>
+
+            </section>
+
+
+            <!-- Chapter Directory -->
+
+            <section class="work-chapter-section container"
+                     id="chapter-directory">
+
+                <div class="work-section-heading">
+
+                    <span class="eyebrow">
+                        THE STORY UNFOLDS
+                    </span>
+
+                    <h2>Chapter Directory<span>.</span></h2>
+
+                    <p>
+                        Every chapter reveals another fragment of the world.
+                    </p>
+
+                </div>
+
+                <!-- Chapter Controls -->
+
+                <div class="chapter-directory-controls"
+                     id="chapter-controls"
+                     hidden>
+
+                    <span id="chapter-result-count">
+                        0 chapters
+                    </span>
+
+                    <select id="chapter-sort"
+                            aria-label="Sort chapters">
+
+                        <option value="ascending">
+                            Reading Order
+                        </option>
+
+                        <option value="descending">
+                            Reverse Order
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Dynamic Chapters -->
+
+                <div class="chapter-list"
+                     id="chapter-list">
+                </div>
+
+                <!-- Empty Chapter State -->
+
+                <div class="chapter-empty"
+                     id="chapter-empty"
+                     hidden>
+
+                    <span class="chapter-empty-symbol">✦</span>
+
+                    <h3>The story awaits.</h3>
+
+                    <p>
+                        No chapters have been published yet.
+                        Every world begins somewhere.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Closing Section -->
+
+            <section class="work-closing">
+
+                <div class="container">
+
+                    <span class="work-closing-symbol">✦</span>
+
+                    <h2>Every world begins with a word.</h2>
+
+                    <p>
+                        And every word carries a world within it.
+                    </p>
+
+                    <a href="archive.html">
+                        Explore More Literary Works &rarr;
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="footer-content container">
+
+            <a href="index.html" class="logo">
+                <img src="assets/favicon.svg" class="logo-icon" alt="">
+                <span class="logo-text">Ember<span>veil</span></span>
+            </a>
+
+            <p>Two voices. Worlds untold.</p>
+
+            <p>&copy; 2026 Emberveil.</p>
+
+        </div>
+
+    </footer>
+
+    <script src="js/effects.js"></script>
+    <script src="js/work.js"></script>
+
+</body>
+
+</html>

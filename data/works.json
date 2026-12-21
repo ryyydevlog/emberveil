@@ -1,0 +1,49 @@
+
+[
+    {
+        "id": "ninth-veils",
+        "title": "Ninth Veils",
+        "type": "novel",
+        "authors": [
+            "shykii",
+            "lurima"
+        ],
+        "collaboration": true,
+        "theme": "default",
+        "description": "",
+        "genres": [],
+        "tags": [],
+        "language": "en",
+        "status": "in-development",
+        "featured": true,
+        "cover": "",
+        "publishedAt": null,
+        "updatedAt": null,
+        "chapters": []
+    },
+    {
+        "id": "the-things-that-used-to-annoy-me",
+        "title": "The Things That Used to Annoy Me",
+        "type": "prose-poetry",
+        "authors": [
+            "shykii"
+        ],
+        "collaboration": false,
+        "theme": "shykii",
+        "description": "Missing someone isn't always about the big moments—sometimes it's the quiet silence left behind by the habits that used to test your patience.",
+        "genres": [],
+        "tags": [
+            "Longing",
+            "Nostalgia",
+            "Reflection",
+            "Love"
+        ],
+        "language": "en",
+        "status": "published",
+        "featured": true,
+        "cover": "",
+        "publishedAt": null,
+        "updatedAt": null,
+        "content": "works/shykii/prose-poetry/the-things-that-used-to-annoy-me.md"
+    }
+]

@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reader | Emberveil</title>
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/reader.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/theme.js"></script>
+
+</head>
+
+<body class="reader-page">
+
+    <!-- Reading Progress -->
+
+    <div class="reading-progress">
+        <div id="reading-progress-bar"></div>
+    </div>
+
+
+    <!-- Reader Navigation -->
+
+    <header class="reader-header">
+
+        <nav class="reader-navbar container">
+
+            <a href="index.html" class="logo">
+                <img src="assets/favicon.svg" class="logo-icon" alt="">
+                <span class="logo-text">Ember<span>veil</span></span>
+            </a>
+
+            <div class="reader-nav-actions">
+
+                <div class="theme-switcher">
+
+                    <button
+                        type="button"
+                        class="theme-button"
+                        data-set-theme="default"
+                        aria-label="Emberveil theme">
+                    </button>
+
+                    <button
+                        type="button"
+                        class="theme-button"
+                        data-set-theme="shykii"
+                        aria-label="Crimson theme">
+                    </button>
+
+                    <button
+                        type="button"
+                        class="theme-button"
+                        data-set-theme="lurima"
+                        aria-label="Amber theme">
+                    </button>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="reader-settings-button"
+                    id="reader-settings-button"
+                    aria-label="Reading settings"
+                    aria-controls="reader-settings"
+                    aria-expanded="false">
+
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true">
+
+                        <path d="M4 6H20M4 12H20M4 18H20"/>
+                        <circle cx="8" cy="6" r="2" fill="currentColor"/>
+                        <circle cx="16" cy="12" r="2" fill="currentColor"/>
+                        <circle cx="10" cy="18" r="2" fill="currentColor"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Reading Settings -->
+
+    <aside class="reader-settings" id="reader-settings" hidden>
+
+        <div class="reader-settings-heading">
+
+            <h3>Reading Preferences</h3>
+
+            <button
+                type="button"
+                id="close-reader-settings"
+                aria-label="Close reading settings">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="reader-setting-group">
+
+            <span class="reader-setting-label">
+                Font Size
+            </span>
+
+            <div class="reader-font-controls">
+
+                <button type="button" id="decrease-font">
+                    A−
+                </button>
+
+                <span id="font-size-value">20px</span>
+
+                <button type="button" id="increase-font">
+                    A+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="reader-setting-group">
+
+            <span class="reader-setting-label">
+                Typography
+            </span>
+
+            <div class="reader-option-group">
+
+                <button
+                    type="button"
+                    class="reader-option active"
+                    data-font="serif"
+                    aria-pressed="true">
+                    Literary
+                </button>
+
+                <button
+                    type="button"
+                    class="reader-option"
+                    data-font="sans"
+                    aria-pressed="false">
+                    Modern
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="reader-setting-group">
+
+            <span class="reader-setting-label">
+                Reading Width
+            </span>
+
+            <div class="reader-option-group">
+
+                <button
+                    type="button"
+                    class="reader-option"
+                    data-width="narrow"
+                    aria-pressed="false">
+                    Narrow
+                </button>
+
+                <button
+                    type="button"
+                    class="reader-option active"
+                    data-width="normal"
+                    aria-pressed="true">
+                    Normal
+                </button>
+
+                <button
+                    type="button"
+                    class="reader-option"
+                    data-width="wide"
+                    aria-pressed="false">
+                    Wide
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="reader-setting-group">
+
+            <span class="reader-setting-label">
+                Line Spacing
+            </span>
+
+            <div class="reader-option-group">
+
+                <button
+                    type="button"
+                    class="reader-option"
+                    data-spacing="compact"
+                    aria-pressed="false">
+                    Compact
+                </button>
+
+                <button
+                    type="button"
+                    class="reader-option active"
+                    data-spacing="comfortable"
+                    aria-pressed="true">
+                    Comfortable
+                </button>
+
+            </div>
+
+        </div>
+
+        <button type="button" id="reset-reader-settings">
+            Restore Default Settings
+        </button>
+
+    </aside>
+
+
+    <main class="reader-main">
+
+        <!-- Back Navigation -->
+
+        <div class="reader-top-navigation">
+
+            <a href="archive.html" id="reader-back-link">
+                &larr; Back to the Archive
+            </a>
+
+            <span id="reader-progress-text">0%</span>
+
+        </div>
+
+
+        <!-- Loading State -->
+
+        <div class="reader-loading" id="reader-loading">
+
+            <div class="reader-loader"></div>
+
+            <p>Unfolding the words...</p>
+
+        </div>
+
+
+        <!-- Error State -->
+
+        <div class="reader-error" id="reader-error" hidden>
+
+            <span class="reader-error-symbol">✦</span>
+
+            <h1>These Words Are Unavailable.</h1>
+
+            <p id="reader-error-message">
+                This literary work could not be loaded.
+            </p>
+
+            <a href="archive.html" class="btn btn-primary">
+                Return to the Archive
+            </a>
+
+        </div>
+
+
+        <!-- Literary Work -->
+
+        <article class="reader-article" id="reader-article" hidden>
+
+            <header class="reader-work-header">
+
+                <span class="reader-work-type" id="reader-work-type">
+                    Literary Work
+                </span>
+
+                <h1 id="reader-title"></h1>
+
+                <p class="reader-chapter-title"
+                   id="reader-chapter-title" hidden>
+                </p>
+
+                <p class="reader-author" id="reader-author"></p>
+
+                <div class="reader-metadata">
+
+                    <span id="reader-reading-time"></span>
+
+                    <span class="reader-meta-dot">·</span>
+
+                    <span id="reader-word-count"></span>
+
+                </div>
+
+                <div class="reader-title-divider"></div>
+
+            </header>
+
+
+            <!-- Literary Content -->
+
+            <div class="reader-content" id="reader-content"></div>
+
+
+            <!-- End of Work -->
+
+            <div class="reader-ending">
+
+                <span class="reader-ending-symbol">✦</span>
+
+                <p id="reader-signature"></p>
+
+                <span class="reader-ending-label">
+                    END OF PIECE
+                </span>
+
+            </div>
+
+
+            <!-- Chapter Navigation -->
+
+            <nav class="reader-chapter-navigation"
+                 id="reader-chapter-navigation"
+                 aria-label="Chapter navigation"
+                 hidden>
+
+                <a id="previous-chapter"
+                   class="reader-chapter-link"
+                   hidden>
+
+                    <span>← Previous</span>
+                    <strong id="previous-chapter-title"></strong>
+
+                </a>
+
+                <a id="next-chapter"
+                   class="reader-chapter-link"
+                   hidden>
+
+                    <span>Next →</span>
+                    <strong id="next-chapter-title"></strong>
+
+                </a>
+
+            </nav>
+
+
+            <div class="reader-return">
+
+                <a href="archive.html" class="reader-return-link">
+                    Return to the Archive →
+                </a>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+    <!-- Back to Top -->
+
+    <button
+        type="button"
+        class="reader-back-to-top"
+        id="reader-back-to-top"
+        aria-label="Back to top"
+        hidden>
+
+        ↑
+
+    </button>
+
+
+    <!-- Footer -->
+
+    <footer class="reader-footer">
+
+        <span class="reader-footer-brand">Emberveil.</span>
+
+        <p>Two voices. Worlds untold.</p>
+
+        <span>&copy; 2026 Emberveil.</span>
+
+    </footer>
+
+
+    <script src="js/reader.js"></script>
+
+</body>
+
+</html>

@@ -8,39 +8,43 @@
 
 const releases = [
 
-    {
-        version: "1.0.1",
-
-        title: "Refining the Embers",
-
+        {
+        version: "v1.1.0",
+        title: "Beyond the Written Word",
         date: "December 2026",
+        description: "Emberveil evolves beyond its original foundations, introducing a unified literary archive, immersive reading experiences and a dedicated space for every written world.",
 
-        description:
-            "A refinement of Emberveil's visual identity, accessibility and overall browsing experience.",
+        features: [
+            "Introduced the Archive, a unified collection of literary works.",
+            "Added support for novels and prose poetry.",
+            "Introduced the Universal Reader with Markdown rendering.",
+            "Added adjustable typography, font size, reading width and line spacing.",
+            "Introduced live reading progress, word count and estimated reading time.",
+            "Added dedicated literary work details pages.",
+            "Introduced automatic fallback cover artwork.",
+            "Added dynamic chapter directories and chapter navigation.",
+            "Introduced Author Collections.",
+            "Added Ninth Veils as a collaborative literary project.",
+            "Introduced The Things That Used to Annoy Me by Shykii."
+        ],
 
-        changes: {
+        improvements: [
+            "Integrated the Archive into the main navigation.",
+            "Improved navigation between authors, literary works and the reader.",
+            "Expanded author-specific and collaborative theme support.",
+            "Added persistent reading preferences using localStorage.",
+            "Improved responsive layouts across the literary platform.",
+            "Added search, author filtering, format filtering and sorting.",
+            "Centralised literary information within works.json."
+        ],
 
-            Features: [
-                "Author background artwork",
-                "Emberveil Chronicle"
-            ],
-
-            Improvements: [
-                "Introduced Cinzel brand typography",
-                "Integrated favicon into the navigation logo",
-                "Optimised desktop, tablet and mobile layouts",
-                "Refined mobile and tablet navigation",
-                "Improved ambient particle performance"
-            ],
-
-            Fixes: [
-                "Improved author profile rendering",
-                "Restored author navigation cards",
-                "Improved optional social link handling"
-            ]
-
-        }
-
+        fixes: [
+            "Standardised theme switcher attributes.",
+            "Added fallback handling for missing cover artwork.",
+            "Added loading, error and empty collection states.",
+            "Excluded draft works from public collection listings.",
+            "Added publication validation before opening literary content."
+        ]
     },
 
     {
