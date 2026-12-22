@@ -4,13 +4,11 @@
         "id": "ninth-veils",
         "title": "Ninth Veils",
         "type": "novel",
-        "authors": [
-            "shykii",
-            "lurima"
-        ],
+        "authors": ["shykii", "lurima"],
         "collaboration": true,
         "theme": "default",
-        "description": "",
+        "description": "Your short novel description.",
+        "synopsis": "Nine identities. Two nations. One stolen face.\n\nKnown only by the codename Kitsune, an elite operative of the Auraleon Surveillance Executive lives between nine different identities, concealing himself within the very nation he has been assigned to spy on.\n\nBetween intelligence assignments, ordinary friendships and the inconveniences of everyday life, he has grown accustomed to being anyone but himself.\n\nUntil a betrayal shatters his carefully constructed existence, and Auraleon's counter-intelligence agency announces his capture.\n\nThe problem? He was never captured.\n\nSomeone else is wearing his face.\n\nCaught between two rival nations and a conspiracy that threatens to dismantle everything he knows, Kitsune must confront the unsettling possibility that the greatest deception of his life was never his own.\n\nAfter all, when you have spent years pretending to be someone else, how much of yourself is left to lose?",
         "genres": [],
         "tags": [],
         "language": "en",
