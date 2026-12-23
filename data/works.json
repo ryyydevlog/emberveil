@@ -43,5 +43,30 @@
         "publishedAt": null,
         "updatedAt": null,
         "content": "works/shykii/prose-poetry/the-things-that-used-to-annoy-me.md"
+    },
+    {
+        "id": "small-cracks-i-was-too-tired-to-fix",
+        "title": "Small Cracks I Was Too Tired to Fix",
+        "type": "prose-poetry",
+        "authors": [
+            "shykii"
+        ],
+        "collaboration": false,
+        "theme": "shykii",
+        "description": "Looking back on the small cracks I was too tired to fix, and learning far too late that the silence afterward isn't peace—it's just empty.",
+        "genres": [],
+        "tags": [
+            "Unsent Letter",
+            "Regret",
+            "Missing You",
+            "Prose"
+        ],
+        "language": "en",
+        "status": "published",
+        "featured": true,
+        "cover": "",
+        "publishedAt": "2026-12-23",
+        "updatedAt": "2026-12-23",
+        "content": "works/shykii/prose-poetry/small-cracks-i-was-too-tired-to-fix.md"
     }
 ]
